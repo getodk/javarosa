@@ -556,6 +556,9 @@ public class XPathEvalTest {
         testEval("round('12345.12345', -2)", 12300.0);
         testEval("round('12350.12345', -2)", 12400.0);
         testEval("round('12345.12345', -3)", 12000.0);
+        testEval("round('-33.33', -1)", -30.0);
+        testEval("round('-36', -1)", -40.0);
+        testEval("round('-12345.12345', -2)", -12300.0);
         // round, with a comma instead of a decimal point
         testEval("round('4,6')", 5.0);
         // XPath specification tests

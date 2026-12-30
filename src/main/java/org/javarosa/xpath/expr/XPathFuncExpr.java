@@ -1165,33 +1165,21 @@ public class XPathFuncExpr extends XPathExpression {
             return NaN;
         }
 
-        // Rounding with positive decimals
-        if (numDecimals >= 0) {
-            try {
-                // Per XPath specification, round up or towards zero
-                int method = (number < 0) ? BigDecimal.ROUND_HALF_DOWN : BigDecimal.ROUND_HALF_UP;
-                return (new BigDecimal(
-                    Double.toString(number)))
-                    .setScale(numDecimals, method)
-                    .doubleValue();
-            } catch (NumberFormatException ex) {
-                if (Double.isInfinite(number)) {
-                    return number;
-                } else {
-                    return Double.NaN;
-                }
+        // BigDecimal setScale also works with negative places, e.g. round(33.33, -1) = 30.0
+        try {
+            // Per XPath specification, round up or towards zero
+            int method = (number < 0) ? BigDecimal.ROUND_HALF_DOWN : BigDecimal.ROUND_HALF_UP;
+            return (new BigDecimal(
+                Double.toString(number)))
+                .setScale(numDecimals, method)
+                .doubleValue();
+        } catch (NumberFormatException ex) {
+            if (Double.isInfinite(number)) {
+                return number;
+            } else {
+                return Double.NaN;
             }
         }
-
-        // we want to retain 100's or higher value
-        // round(33.33, -1) = 30.0
-        final BigDecimal numScaled = BigDecimal.valueOf(number).scaleByPowerOfTen(numDecimals);
-
-        // round to the nearest long
-        final BigDecimal numRounded = BigDecimal.valueOf((double) ((long) (numScaled.doubleValue() + 0.5)));
-
-        // and now restore the number to the appropriate scale
-        return numRounded.scaleByPowerOfTen(-numDecimals).doubleValue();
     }
 
     /**
