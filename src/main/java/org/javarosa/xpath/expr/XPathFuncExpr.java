@@ -1198,7 +1198,7 @@ public class XPathFuncExpr extends XPathExpression {
      * Identify the largest value from the list of provided values.
      */
     private static Object max(Object[] argVals) {
-        double max = Double.MIN_VALUE;
+        double max = Double.NEGATIVE_INFINITY;
         boolean returnNaN = true;
         for (Object argVal : argVals) {
             Double dargVal = toNumeric(argVal);
@@ -1211,7 +1211,7 @@ public class XPathFuncExpr extends XPathExpression {
     }
 
     private static Object min(Object[] argVals) {
-        double min = Double.MAX_VALUE;
+        double min = Double.POSITIVE_INFINITY;
         boolean returnNaN = true;
         for (Object argVal : argVals) {
             Double dargVal = toNumeric(argVal);

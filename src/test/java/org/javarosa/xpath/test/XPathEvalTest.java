@@ -601,6 +601,11 @@ public class XPathEvalTest {
         testEval("log10(100)", 2.0);
         testEval("pi()", Math.PI);
         testEval("sqrt(9)", 3.0);
+        testEval("max(-5, -2)", -2.0);
+        testEval("max(-5)", -5.0);
+        testEval("max(5, 2)", 5.0);
+        testEval("min(5, 2)", 2.0);
+        testEval("min(-5, -2)", -5.0);
     }
 
     @Test
